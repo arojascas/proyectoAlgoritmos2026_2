@@ -1,0 +1,36 @@
+{
+  "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+  "sistema": "Windows-11-10.0.26200-SP0",
+  "procesador": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+  "comandoPruebas": "python -B -X utf8 -m unittest discover -s Alejo -p test_prompt_opt.py -v",
+  "pruebasEjecutadas": 25,
+  "pruebasCorrectas": true,
+  "filasCsv": 15,
+  "originalesSinCambios": true,
+  "archivosOriginales": {
+    "ALGORITMOS_HALVING.py": {
+      "sha256Antes": "47fd3223fb2c5776287c16f17e5ef0112d5074e613328f5e225bbfe089b23b28",
+      "sha256Despues": "47fd3223fb2c5776287c16f17e5ef0112d5074e613328f5e225bbfe089b23b28"
+    },
+    "ALGORITMOS_SEACH.py": {
+      "sha256Antes": "addcf8b919821abfbd0af4b43a5db9e480c7b8b65f8c4a5c89345d712c47f8d6",
+      "sha256Despues": "addcf8b919821abfbd0af4b43a5db9e480c7b8b65f8c4a5c89345d712c47f8d6"
+    },
+    "Informe proyecto algoritmos.docx": {
+      "sha256Antes": "ec614de1b57f6cceea62ecf87eca3046d9594d02aa2c6f6c0fbdbc1822b32c28",
+      "sha256Despues": "ec614de1b57f6cceea62ecf87eca3046d9594d02aa2c6f6c0fbdbc1822b32c28"
+    },
+    "PROYECTO_ALGORITMOS.py": {
+      "sha256Antes": "1dd9d88ca6d47f3c318c1501f68f36712cd7f7a542fb0abc71d488e76fcba1f4",
+      "sha256Despues": "1dd9d88ca6d47f3c318c1501f68f36712cd7f7a542fb0abc71d488e76fcba1f4"
+    },
+    "skills-lock.json": {
+      "sha256Antes": "05a194bcacf3ad5db9fb2ebb200be5c4f5d062893ffb681ef578888d945144a6",
+      "sha256Despues": "05a194bcacf3ad5db9fb2ebb200be5c4f5d062893ffb681ef578888d945144a6"
+    },
+    "Untitled-1.py": {
+      "sha256Antes": "889a7d2b82b5c292ff12237daaad1fdb5a6370428da4d6cf2457c3c6df73c480",
+      "sha256Despues": "889a7d2b82b5c292ff12237daaad1fdb5a6370428da4d6cf2457c3c6df73c480"
+    }
+  }
+}

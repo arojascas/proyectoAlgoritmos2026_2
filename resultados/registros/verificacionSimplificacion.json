@@ -1,0 +1,18 @@
+{
+  "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+  "pruebasEjecutadas": 25,
+  "pruebasCorrectas": true,
+  "filasCsvNuevo": 15,
+  "columnasCsv": 30,
+  "resultadosIgualesSalvoTiempos": true,
+  "algoritmosMetricasYAuxiliaresSinCambios": true,
+  "csvAnteriorConservado": true,
+  "originalesIntactos": {
+    "ALGORITMOS_HALVING.py": true,
+    "ALGORITMOS_SEACH.py": true,
+    "Informe proyecto algoritmos.docx": true,
+    "PROYECTO_ALGORITMOS.py": true,
+    "skills-lock.json": true,
+    "Untitled-1.py": true
+  }
+}

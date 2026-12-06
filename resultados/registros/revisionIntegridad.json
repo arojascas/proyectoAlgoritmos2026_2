@@ -1,0 +1,18 @@
+{
+  "archivosPythonCompilados": [
+    "Alejo\\prompt_opt.py",
+    "Alejo\\test_prompt_opt.py"
+  ],
+  "originalesIntactos": {
+    "ALGORITMOS_HALVING.py": true,
+    "ALGORITMOS_SEACH.py": true,
+    "Informe proyecto algoritmos.docx": true,
+    "PROYECTO_ALGORITMOS.py": true,
+    "skills-lock.json": true,
+    "Untitled-1.py": true
+  },
+  "filasCsv": 15,
+  "columnasCsv": 30,
+  "calidadesVerificadasConConjuntos": 15,
+  "jsonVerificacionCorrecto": true
+}

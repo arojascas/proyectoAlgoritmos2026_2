@@ -1,0 +1,30 @@
+testAlgoritmosRechazanParametrosInvalidos (test_prompt_opt.PruebasPrompt.testAlgoritmosRechazanParametrosInvalidos) ... ok
+testCoincideConCodigoOriginal (test_prompt_opt.PruebasPrompt.testCoincideConCodigoOriginal) ... ok
+testConvergenciaEsOptimoDelVecindario (test_prompt_opt.PruebasPrompt.testConvergenciaEsOptimoDelVecindario) ... ok
+testCostoCoordinateSearch (test_prompt_opt.PruebasPrompt.testCostoCoordinateSearch) ... ok
+testCsvYProteccionDeArchivos (test_prompt_opt.PruebasPrompt.testCsvYProteccionDeArchivos) ... ok
+testEjecucionDesdeConsola (test_prompt_opt.PruebasPrompt.testEjecucionDesdeConsola) ... ok
+testEstructuraDeInstanciaInvalida (test_prompt_opt.PruebasPrompt.testEstructuraDeInstanciaInvalida) ... ok
+testExactosEnVariasInstancias (test_prompt_opt.PruebasPrompt.testExactosEnVariasInstancias) ... ok
+testExtremosDelModelo (test_prompt_opt.PruebasPrompt.testExtremosDelModelo) ... ok
+testGeneradorRechazaParametrosInvalidos (test_prompt_opt.PruebasPrompt.testGeneradorRechazaParametrosInvalidos) ... ok
+testGeneradorReproducible (test_prompt_opt.PruebasPrompt.testGeneradorReproducible) ... ok
+testHalvingConRedondeo (test_prompt_opt.PruebasPrompt.testHalvingConRedondeo) ... ok
+testHalvingPotenciasDeDos (test_prompt_opt.PruebasPrompt.testHalvingPotenciasDeDos) ... ok
+testHalvingUnaConfiguracion (test_prompt_opt.PruebasPrompt.testHalvingUnaConfiguracion) ... ok
+testLimiteDePasadasNoEsConvergencia (test_prompt_opt.PruebasPrompt.testLimiteDePasadasNoEsConvergencia) ... ok
+testMascarasInvalidas (test_prompt_opt.PruebasPrompt.testMascarasInvalidas) ... ok
+testMismaEstructuraYCalidadMedida (test_prompt_opt.PruebasPrompt.testMismaEstructuraYCalidadMedida) ... ok
+testMuestraInvalidaFallaAntesDeConsultar (test_prompt_opt.PruebasPrompt.testMuestraInvalidaFallaAntesDeConsultar) ... ok
+testNoAlteraAleatoriedadGlobal (test_prompt_opt.PruebasPrompt.testNoAlteraAleatoriedadGlobal) ... ok
+testNoModificaInstanciaNiInicio (test_prompt_opt.PruebasPrompt.testNoModificaInstanciaNiInicio) ... ok
+testOptimoLocalSuboptimo (test_prompt_opt.PruebasPrompt.testOptimoLocalSuboptimo) ... ok
+testOraculoTodoONada (test_prompt_opt.PruebasPrompt.testOraculoTodoONada) ... ok
+testPodaEnTodasLasCoberturasPequenas (test_prompt_opt.PruebasPrompt.testPodaEnTodasLasCoberturasPequenas) ... ok
+testPruebaRechazaListasVacias (test_prompt_opt.PruebasPrompt.testPruebaRechazaListasVacias) ... ok
+testSemillasRepitenBusqueda (test_prompt_opt.PruebasPrompt.testSemillasRepitenBusqueda) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 1.090s
+
+OK
