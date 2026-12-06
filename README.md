@@ -44,6 +44,33 @@ La comparación de regresión necesita que `codigo/referencia/Untitled-1.py` sig
 
 Se ejecutaron 25 pruebas sin fallos. Incluyen 45 instancias para comparar los métodos exactos y las 256 tablas de opciones de un modelo con dos categorías, dos opciones y dos reglas. También comprueban fórmulas de consultas, semillas, óptimos locales, parámetros inválidos y escritura del CSV sin acumular filas.
 
+## Experimentos A y B
+
+El runner importa el simulador sin cambiar sus algoritmos. A compara los cinco
+métodos sobre 30 instancias con óptimo exacto. B varía d, c y r e incluye
+d=5, c=8, M=100 con tres semillas. Los resultados siguen siendo sintéticos:
+no se ejecuta Colab ni el oráculo real.
+
+```powershell
+python -B -X utf8 codigo/experimentos.py
+python -B -X utf8 -m unittest discover -s codigo -p "test_*.py" -v
+```
+
+El primer comando reemplaza los CSV de A y B y rehace el resumen Markdown.
+No modifica los CSV de prueba inicial. Las pruebas incluyen la lectura de los
+CSV publicados, la reproducción de las búsquedas y una enumeración independiente
+del óptimo, sin usar el oráculo para comprobarlo.
+
+- [Protocolo, semillas y entorno](resultados/protocoloAB.md).
+- [Resumen de A y B](resultados/resumenAB.md), con medias y desviaciones muestrales.
+- `resultados/experimentoA.csv`: 150 ejecuciones.
+- `resultados/experimentoB.csv`: 254 ejecuciones y 41 omisiones justificadas de SH.
+- [Registro de las pruebas](resultados/registros/pruebasAB.md).
+
+En los CSV nuevos, n=M es el número de instancias, tamanoC=K es el número de
+configuraciones y d sigue siendo el número de categorías. SH se omite cuando
+la muestra que pide supera M. Sus omisiones no se contabilizan como costo cero.
+
 ## Usar desde Python
 
 ```python
@@ -101,4 +128,4 @@ La validación final se hace para todos los métodos, incluso para los exactos, 
 
 Estas fórmulas cuentan consultas, no instrucciones de Python. Cada consulta reconstruye una cobertura con `d` opciones, Halving también ordena candidatos y backtracking calcula cotas. Los tiempos no tienen por qué seguir exactamente los conteos de consultas.
 
-El paso 1 mide costos, pero todavía no impone un presupuesto global `B`. Los parámetros `m0`, `m` e `I` controlan el trabajo de los heurísticos. La batería de experimentos, sus tablas, gráficas y la sección 6 quedan para los pasos siguientes. El CSV incluido solo comprueba el funcionamiento.
+El código mide costos, pero todavía no impone un presupuesto global `B`. Los parámetros `m0`, `m` e `I` controlan el trabajo de los heurísticos. A y B ya tienen mediciones y tablas de resumen. Quedan pendientes el experimento C, las gráficas y la sección 6 definitiva. Los archivos `pruebaInicial.csv` y `pruebaSimplificada.csv` se conservan como pruebas de funcionamiento.
