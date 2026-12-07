@@ -67,8 +67,9 @@ del óptimo, sin usar el oráculo para comprobarlo.
 - `resultados/experimentoB.csv`: 254 ejecuciones y 41 omisiones justificadas de SH.
 - [Registro de las pruebas](resultados/registros/pruebasAB.md).
 
-En los CSV nuevos, n=M es el número de instancias, tamanoC=K es el número de
-configuraciones y d sigue siendo el número de categorías. SH se omite cuando
+En los CSV, n=d es el número de categorías, como en la sección 1.3 del informe;
+M cuenta instancias y tamanoC=K cuenta configuraciones. Se corrigió el alias
+n=M de la corrida anterior sin cambiar los algoritmos. SH se omite cuando
 la muestra que pide supera M. Sus omisiones no se contabilizan como costo cero.
 
 ## Usar desde Python
@@ -128,4 +129,34 @@ La validación final se hace para todos los métodos, incluso para los exactos, 
 
 Estas fórmulas cuentan consultas, no instrucciones de Python. Cada consulta reconstruye una cobertura con `d` opciones, Halving también ordena candidatos y backtracking calcula cotas. Los tiempos no tienen por qué seguir exactamente los conteos de consultas.
 
-El código mide costos, pero todavía no impone un presupuesto global `B`. Los parámetros `m0`, `m` e `I` controlan el trabajo de los heurísticos. A y B ya tienen mediciones y tablas de resumen. Quedan pendientes el experimento C, las gráficas y la sección 6 definitiva. Los archivos `pruebaInicial.csv` y `pruebaSimplificada.csv` se conservan como pruebas de funcionamiento.
+El código mide costos, pero todavía no impone un presupuesto global `B`. Los parámetros `m0`, `m` e `I` controlan el trabajo de los heurísticos. Los archivos `pruebaInicial.csv` y `pruebaSimplificada.csv` se conservan como pruebas de funcionamiento.
+
+## Experimento C, figuras y sección 6
+
+C1 completa Successive Halving con M=600 y cinco tamaños (n=d de 6 a 10),
+20 semillas por tamaño y m0=1,2,4 donde la muestra cabe. C2 compara CS con
+m=50 y m=600 sobre 30 instancias pareadas. Se comprueba el vecindario completo
+para distinguir un atasco local real de convergencia solo en la muestra.
+La referencia exacta se mide con fuerza bruta en cada instancia.
+
+```powershell
+python -B -X utf8 codigo/experimentoC.py
+python -m pip install -r requirements.txt
+python -B -X utf8 codigo/graficas.py
+python -B -X utf8 -m unittest discover -s codigo -p "test_*.py" -v
+```
+
+La generación de datos solo necesita la biblioteca estándar. Matplotlib y sus
+dependencias se usan para las figuras y sus pruebas. No hay que repetir los
+experimentos para rehacer las gráficas: se leen los CSV publicados.
+Los comandos reemplazan sus propios resultados, no los CSV de prueba inicial.
+
+- [Protocolo de C](resultados/protocoloC.md).
+- [Resumen de C](resultados/resumenC.md).
+- [Figuras y explicación de las curvas](resultados/figuras/LEEME.md).
+- [Sección 6 para integrar al informe](informe/seccion6.md).
+- [Registro de las pruebas locales](resultados/registros/pruebasLocales.md).
+
+Quedan pendientes la corrida completa de Colab, su validación y entrega.json
+cuando se autoricen, además de integrar el Markdown al informe final.
+El DOCX original y las secciones de los compañeros no se modificaron.

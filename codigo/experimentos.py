@@ -126,7 +126,7 @@ def validarCaso(filas):
     for fila in filas:
         _exigir(all(fila[k] == referencia[k] for k in clave), "Se mezclaron instancias")
         d, c, M, K = (fila[k] for k in ("d", "c", "M", "K"))
-        _exigir(K == c ** d and fila["tamanoC"] == K and fila["n"] == M,
+        _exigir(K == c ** d and fila["tamanoC"] == K and fila["n"] == d,
                 "Dimensiones inconsistentes")
         algoritmo = fila["algoritmo"]
         if fila["estado"] == "omitido":
@@ -208,7 +208,7 @@ def ejecutarCaso(caso):
         fila.update({
             "experimento": caso["experimento"], "barrido": caso["barrido"],
             "estado": "ejecutado", "algoritmo": algoritmo,
-            "K": caso["c"] ** caso["d"], "n": caso["M"],
+            "K": caso["c"] ** caso["d"], "n": caso["d"],
             "tamanoC": caso["c"] ** caso["d"], "semillaInstancia": semilla,
             "semillaOrden": 20000 + semilla,
         })
@@ -408,15 +408,15 @@ def generarResumen(carpeta):
         "- Se verificaron M*K en FB y BT sin poda, las rondas con redondeos de SH y pasadas*d*c*m en CS.",
         "- Los tres métodos exactos coincidieron también en todos los casos de B.",
         "- Todos los óptimos de referencia se midieron con fuerza bruta, incluido c=8. No son costos teóricos sustituyendo corridas.",
-        "- La columna n equivale a M y tamanoC a K. Las categorías siguen llamándose d.",
+        "- La columna n equivale a d, como en la sección 1.3 del informe; M cuenta instancias y tamanoC equivale a K.",
         "- Se comparan calidad y costo observado, no búsquedas bajo un presupuesto idéntico.",
         "- consultasBusqueda y tiempoBusquedaSeg excluyen la medición final de calidad.",
         "- La poda tiene acceso a las reglas del simulador. Su trabajo adicional aparece en comprobacionesCota y en tiempo.",
         "- Igualar la fórmula de consultas no demuestra por sí solo la complejidad temporal: cada consulta reconstruye d opciones.",
         "- Los tiempos pequeños dependen del ruido del equipo y no prueban una tasa asintótica con estos pocos tamaños.",
         "- Variar r cambia el generador y el tamaño de las máscaras. Con r entre 8 y 32 no se demuestra crecimiento temporal lineal en r.",
-        "- No se ejecutó el experimento C, Colab ni el oráculo real. El punto c=8 sigue siendo una instancia sintética.",
-        "- Las gráficas y la redacción definitiva de la sección 6 quedan para el siguiente paso.",
+        "- Este archivo resume solo A y B. El complemento de SH con M=600 y los óptimos locales están en resumenC.md.",
+        "- El punto c=8 sigue siendo una instancia sintética; no es una corrida del LLM.",
         "", "El protocolo, las semillas y el entorno están en `protocoloAB.md`.", "",
     ]
     ruta = carpeta / "resumenAB.md"

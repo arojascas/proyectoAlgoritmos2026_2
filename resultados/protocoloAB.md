@@ -13,9 +13,10 @@ y el generador del primer commit no se modifican.
 | B | Reglas r | 5 | 3 | 100 | 8, 16, 24, 32 | 0 a 2 |
 
 En todos los casos k=4 y pRegla=0.6. Cada semilla genera una instancia compartida
-por los cinco métodos. Se conservan d, K y M del código y se añaden n=M y
-tamanoC=K para no confundir el número de instancias con el de categorías.
-Esta equivalencia debe usarse al actualizar la notación antigua del informe.
+por los cinco métodos. Se conservan d, K y M del código y se añaden n=d y
+tamanoC=K, conforme a la sección 1.3 del informe. M cuenta las instancias.
+La versión anterior de los CSV usaba n=M. Esta corrida corrige esa columna,
+sin cambiar parámetros ni algoritmos, y vuelve a medir los tiempos.
 
 A compara calidad y costo, no algoritmos con el mismo presupuesto. Fuerza bruta
 calcula el óptimo en cada caso. Backtracking se ejecuta sin poda y con poda.
@@ -100,12 +101,12 @@ Para rehacer el resumen sin repetir las mediciones:
 python -B -X utf8 -c "import sys; sys.path.insert(0, 'codigo'); from experimentos import generarResumen; generarResumen('resultados')"
 ```
 
-No se ejecuta C, no se crea ningún notebook y no se usa el oráculo real.
-Hoy no se generan gráficas ni se redacta la sección 6 definitiva.
+Este protocolo describe solo A y B. C se documenta en protocoloC.md.
+No se crea ningún notebook ni se usa el oráculo real.
 
 ## Entorno de la última corrida
 
-- Inicio UTC: 2026-12-06T20:39:18.571244+00:00
+- Inicio UTC: 2026-12-07T22:41:19.779602+00:00
 - Python: 3.14.7 (CPython)
 - Sistema: Windows-11-10.0.26200-SP0
 - Procesador: Intel64 Family 6 Model 140 Stepping 1, GenuineIntel
@@ -116,4 +117,4 @@ Hoy no se generan gráficas ni se redacta la sección 6 definitiva.
 - Se conserva ordenEjecucion para identificar el orden real de las mediciones.
 
 - SHA-256 `prompt_opt.py`: `5ebb0f62982055bfad0815f833a47abee5884c9fe56cdcffc8e591ad0e0b65d7`
-- SHA-256 `experimentos.py`: `bb282b2bd5c391569bef6cdb3e2f6550b63b5293b62247453fcda201ff8f0a3a`
+- SHA-256 `experimentos.py`: `43173824cc3f834a5207c7a3309c98c2da2b1681ef6fdf41b5723e4c5151b7c9`

@@ -57,7 +57,7 @@ class PruebasExperimentos(unittest.TestCase):
         self.assertEqual([f["algoritmo"] for f in filas], list(algoritmosDisponibles))
         for fila in filas:
             self.assertEqual(tuple(fila), camposExperimento)
-            self.assertEqual(fila["n"], 8)
+            self.assertEqual(fila["n"], 2)
             self.assertEqual(fila["tamanoC"], 4)
             self.assertEqual(fila["precisionOptima"], filas[0]["precision"])
         self.assertEqual({f["ordenEjecucion"] for f in filas}, {1, 2, 3, 4, 5})
@@ -142,7 +142,7 @@ class PruebasExperimentos(unittest.TestCase):
 
     def testDetectaNotacionConfundida(self):
         filas = ejecutarCaso(self.casoPequeno())
-        filas[0]["n"] = filas[0]["d"]
+        filas[0]["n"] = filas[0]["M"]
         with self.assertRaises(ValueError):
             validarCaso(filas)
 
