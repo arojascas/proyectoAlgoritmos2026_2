@@ -8,7 +8,7 @@ Modelo `Qwen/Qwen3-1.7B` en una T4, fp16 y decodificación greedy
 
 - Búsqueda: Coordinate Search con 8 opciones por ranura.
 - `MAX_PASADAS = 3`.
-- `MAX_EVALS = 150` en `codigo/celda4_coordenadas.py`; la corrida se detuvo
+- `MAX_EVALS = 106` (el de la celda que se ejecutó); la corrida se detuvo
   a las 92 evaluaciones por convergencia, antes del tope.
 - Semilla `random.seed(0)`; inicio aleatorio `(6, 6, 0, 4, 7)`.
 - Instancias de búsqueda: 100.
@@ -74,6 +74,8 @@ imprime la celda de fallos.
 - Una evaluación nueva tardó entre 171 y 183 s (medido en la consola).
 - La corrida reusó 27 configuraciones del caché anterior y calculó 65 nuevas:
   65 × ~178 s ≈ 3 h 13 min.
+- Las evaluaciones de la tercera pasada aparecen con `0 s` porque ya estaban
+  en el caché; la última pasada solo repite configuraciones medidas.
 - Validación de 30 instancias: ~1 min.
 - Cálculo total estimado: ~3 h 15 min, sin contar la carga del modelo.
 
@@ -86,5 +88,5 @@ imprime la celda de fallos.
 
 1. Celda 3: crear el oráculo con `lote=16` y `presupuesto=32_000_000`.
 2. Celda 4: usar `codigo/celda4_coordenadas.py` con `MAX_PASADAS=3` y
-   `MAX_EVALS=150`.
+   `MAX_EVALS=106`.
 3. Validación: `oraculo.validar(mejor[1], n=30)`; con `n=None` se miden las 87.

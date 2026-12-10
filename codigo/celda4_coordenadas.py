@@ -14,10 +14,10 @@ random.seed(0)
 INSTANCIAS = busqueda          # las instancias de busqueda (ver cuantas imprime la celda 3)
 N_OPCIONES = 8                 # opciones por ranura (k_max)
 MAX_PASADAS = 3                # I: limite de pasadas
-MAX_EVALS = 150                # tope de seguridad de evaluaciones nuevas
+MAX_EVALS = 106                # tope de las 3 pasadas (36 + 35 + 35)
 TEMPERATURA = 0.0
 
-historial = []                 # precision de cada evaluacion NUEVA
+historial = []                 # precision de cada evaluacion registrada
 vistas = {}                    # config (tupla de indices) -> precision
 
 
