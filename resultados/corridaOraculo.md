@@ -15,6 +15,18 @@ Modelo `Qwen/Qwen3-1.7B` en una T4, fp16 y decodificación greedy
 - Instancias de validación: 87; se midió una muestra fija de 30.
 - Configuraciones posibles con temperatura 0.0: 32 768.
 
+## Salida de la celda 3
+
+```text
+búsqueda: 100 inst, 2.5 restr/inst
+validación: 87 inst, 2.4 restr/inst
+(263 instancias descartadas: no medían nada — ver `dividir`)
+32768 configuraciones posibles
+```
+
+El caché se cargó desde `Mi unidad/oraculo_cache.json` con las 2 700
+respuestas de la corrida anterior.
+
 ## Salida de la celda 4
 
 ```text
