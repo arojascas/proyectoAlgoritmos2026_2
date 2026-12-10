@@ -37,32 +37,33 @@ evaluaciones nuevas: 92  |  consultas (config x instancia): 9200
 - Mejor precisión de búsqueda: **18.0 %** (18/100).
 - Curva y salida completa: [Evidencia1](evidencias/Evidencia1.png).
 - Datos de los 92 puntos: [historialOraculo.csv](historialOraculo.csv).
-- El caché conserva 9 230 respuestas: 92 configuraciones por 100 instancias de
-  búsqueda, más 30 de validación.
+- El caché conserva 9 287 respuestas: 92 configuraciones por 100 instancias de
+  búsqueda, más las 87 de validación.
 
 ## Validación
 
 ```text
-validación: 26.7%  (30 inst)
+validación: 24.1%  (87 inst)
 búsqueda (mejor): 18.0%
-validación:       26.7%
+validación:       24.1%
 ```
 
 Restricciones que más fallaron:
 
 ```text
-4  last_word:last_word_sent
-3  punctuation:punctuation_dot
-2  letters:letter_counting2
-2  letters:letter_counting
-1  change_case:capital_word_frequency
-1  first_word:first_word_sent
-1  copy:repeat_phrase
-1  punctuation:no_comma
+7  punctuation:punctuation_dot
+6  last_word:last_word_sent
+5  copy:repeat_phrase
+4  first_word:first_word_sent
+4  letters:letter_counting
+3  keywords:no_adjacent_consecutive
+3  detectable_format:multiple_sections
+3  new:copy_span_idx
 ```
 
-[Evidencia3](evidencias/Evidencia3.png). Es una muestra de 30 de las 87
-instancias; `n=None` mide todas y cambia el número final.
+[Evidencia3](evidencias/Evidencia3.png) es la muestra de 30, que daba 26.7 %.
+[Evidencia4](evidencias/Evidencia4.png) es la corrida completa con `n=None`:
+87 instancias y 24.1 %.
 
 ## Fallos del mejor prompt
 
@@ -77,7 +78,7 @@ calculó las 65 evaluaciones nuevas.
 
 - Una evaluación nueva tardó entre 171 y 183 s (medido en las corridas previas).
 - 65 × ~178 s ≈ 3 h 13 min.
-- Validación de 30 instancias: ~1 min.
+- Validación de 87 instancias: ~2–3 min.
 - Cálculo total estimado: ~3 h 15 min, sin contar la carga del modelo.
 - La repetición posterior fue instantánea y no aporta tiempo de cómputo.
 
@@ -94,4 +95,4 @@ resumen usa el rango medido en las evaluaciones nuevas de las corridas previas.
 1. Celda 3: crear el oráculo con `lote=16` y `presupuesto=32_000_000`.
 2. Celda 4: usar `codigo/celda4_coordenadas.py` con `MAX_PASADAS=3` y
    `MAX_EVALS=106`.
-3. Validación: `oraculo.validar(mejor[1], n=30)`; con `n=None` se miden las 87.
+3. Validación: `oraculo.validar(mejor[1], n=None)` para medir las 87.

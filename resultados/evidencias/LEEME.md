@@ -9,3 +9,5 @@ El cuaderno no se incluye en el repositorio. Los datos completos están en
 - [Evidencia2.png](Evidencia2.png): primeras trazas de fallo del mejor prompt.
 - [Evidencia3.png](Evidencia3.png): validación con `n=30` (26.7 %) y
   restricciones que más fallaron.
+- [Evidencia4.png](Evidencia4.png): validación completa con `n=None`,
+  87 instancias, 24.1 %.
