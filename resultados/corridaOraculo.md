@@ -71,13 +71,18 @@ imprime la celda de fallos.
 
 ## Tiempo
 
-- Una evaluación nueva tardó entre 171 y 183 s (medido en la consola).
-- La corrida reusó 27 configuraciones del caché anterior y calculó 65 nuevas:
-  65 × ~178 s ≈ 3 h 13 min.
-- Las evaluaciones de la tercera pasada aparecen con `0 s` porque ya estaban
-  en el caché; la última pasada solo repite configuraciones medidas.
+La captura de la celda 4 corresponde a una **repetición desde el caché**: las
+92 evaluaciones muestran `0 s`. La ejecución que llenó el caché fue la que
+calculó las 65 evaluaciones nuevas.
+
+- Una evaluación nueva tardó entre 171 y 183 s (medido en las corridas previas).
+- 65 × ~178 s ≈ 3 h 13 min.
 - Validación de 30 instancias: ~1 min.
 - Cálculo total estimado: ~3 h 15 min, sin contar la carga del modelo.
+- La repetición posterior fue instantánea y no aporta tiempo de cómputo.
+
+La captura no conserva los segundos de la ejecución que llenó el caché; el
+resumen usa el rango medido en las evaluaciones nuevas de las corridas previas.
 
 ## Entrega
 
