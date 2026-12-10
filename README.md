@@ -9,6 +9,7 @@ Optimización de configuraciones de prompt sobre un simulador de cobertura de re
 - `informe/`: borrador del informe.
 - `resultados/`: CSV de las ejecuciones.
 - `resultados/registros/`: salidas de pruebas y verificaciones.
+- `resultados/evidencias/`: capturas de la corrida real del oráculo.
 - `entrega.json`: archivo de entrega con grupo, configuración ganadora y semana.
 
 ## Simulador
@@ -93,6 +94,10 @@ Se conservaron las funciones auxiliares porque validan dimensiones, máscaras, c
 
 La corrida final en Colab terminó con 92 evaluaciones (9 200 consultas) y una precisión de búsqueda de 18.0%. La configuración ganadora es `rol=1, estrategia=6, formato=0, estilo=3, cierre=3, temperatura=0.0`. El caché del oráculo quedó en `Mi unidad/oraculo_cache.json`.
 
+- [Resumen de la corrida 4](resultados/corridaOraculo.md).
+- [Evidencias de Colab](resultados/evidencias/LEEME.md).
+- [Historial de los 92 puntos](resultados/historialOraculo.csv).
+
 ## Entrega
 
 `entrega.json`, en la raíz del repositorio, es el archivo que se sube al curso. Contiene:
@@ -105,7 +110,7 @@ La corrida final en Colab terminó con 92 evaluaciones (9 200 consultas) y una p
 
 Antes de entregar, confirmar el grupo y la semana con el curso. Para regenerarlo, la celda 5 del notebook llama `entrega(grupo=..., config=mejor[1], semana=...)`.
 
-La precisión de validación sobre las 87 instancias se obtiene con la celda «Validar la config elegida»; todavía no está registrada en el repositorio.
+La validación con la muestra fija de 30 instancias dio 26.7 %. Para medir las 87 hay que correr la celda «Validar la config elegida» con `n=None`; ese número todavía no está en el repositorio.
 
 ## Resultados
 
@@ -174,6 +179,7 @@ Los comandos reemplazan sus propios resultados, no los CSV de prueba inicial.
 - [Sección 6 para integrar al informe](informe/seccion6.md).
 - [Registro de las pruebas locales](resultados/registros/pruebasLocales.md).
 
-La corrida de Colab y `entrega.json` ya están hechos. Quedan pendientes la
-validación sobre las 87 instancias y la integración del Markdown al informe final.
+La corrida de Colab, sus evidencias y `entrega.json` ya están en el repositorio.
+Quedan pendientes la validación con las 87 instancias y la integración del
+Markdown al informe final.
 El DOCX original y las secciones de los compañeros no se modificaron.

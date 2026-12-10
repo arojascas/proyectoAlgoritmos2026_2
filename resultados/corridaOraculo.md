@@ -1,0 +1,78 @@
+# Corrida del oráculo real
+
+Notebook del curso en Colab. El cuaderno no se incluye en el repositorio.
+Modelo `Qwen/Qwen3-1.7B` en una T4, fp16 y decodificación greedy
+(`temperatura = 0.0`).
+
+## Configuración
+
+- Búsqueda: Coordinate Search con 8 opciones por ranura.
+- `MAX_PASADAS = 3`.
+- `MAX_EVALS = 150` en `codigo/celda4_coordenadas.py`; la corrida se detuvo
+  a las 92 evaluaciones por convergencia, antes del tope.
+- Semilla `random.seed(0)`; inicio aleatorio `(6, 6, 0, 4, 7)`.
+- Instancias de búsqueda: 100.
+- Instancias de validación: 87; se midió una muestra fija de 30.
+- Configuraciones posibles con temperatura 0.0: 32 768.
+
+## Salida de la celda 4
+
+```text
+mejor configuración: {'rol': 1, 'estrategia': 6, 'formato': 0, 'estilo': 3, 'cierre': 3, 'temperatura': 0.0}
+evaluaciones nuevas: 92  |  consultas (config x instancia): 9200
+```
+
+- Mejor precisión de búsqueda: **18.0 %** (18/100).
+- Curva y salida completa: [Evidencia1](evidencias/Evidencia1.png).
+- Datos de los 92 puntos: [historialOraculo.csv](historialOraculo.csv).
+- El caché conserva 9 230 respuestas: 92 configuraciones por 100 instancias de
+  búsqueda, más 30 de validación.
+
+## Validación
+
+```text
+validación: 26.7%  (30 inst)
+búsqueda (mejor): 18.0%
+validación:       26.7%
+```
+
+Restricciones que más fallaron:
+
+```text
+4  last_word:last_word_sent
+3  punctuation:punctuation_dot
+2  letters:letter_counting2
+2  letters:letter_counting
+1  change_case:capital_word_frequency
+1  first_word:first_word_sent
+1  copy:repeat_phrase
+1  punctuation:no_comma
+```
+
+[Evidencia3](evidencias/Evidencia3.png). Es una muestra de 30 de las 87
+instancias; `n=None` mide todas y cambia el número final.
+
+## Fallos del mejor prompt
+
+[Evidencia2](evidencias/Evidencia2.png) muestra las tres primeras trazas que
+imprime la celda de fallos.
+
+## Tiempo
+
+- Una evaluación nueva tardó entre 171 y 183 s (medido en la consola).
+- La corrida reusó 27 configuraciones del caché anterior y calculó 65 nuevas:
+  65 × ~178 s ≈ 3 h 13 min.
+- Validación de 30 instancias: ~1 min.
+- Cálculo total estimado: ~3 h 15 min, sin contar la carga del modelo.
+
+## Entrega
+
+[entrega.json](../entrega.json) está en la raíz del repositorio. `G07` y
+`semana = 3` son los valores por defecto; hay que confirmarlos con el curso.
+
+## Reproducir
+
+1. Celda 3: crear el oráculo con `lote=16` y `presupuesto=32_000_000`.
+2. Celda 4: usar `codigo/celda4_coordenadas.py` con `MAX_PASADAS=3` y
+   `MAX_EVALS=150`.
+3. Validación: `oraculo.validar(mejor[1], n=30)`; con `n=None` se miden las 87.
