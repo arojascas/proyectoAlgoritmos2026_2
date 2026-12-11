@@ -1,0 +1,6 @@
+nombre: miguel angel pinilla
+Variante: eliminación sucesiva
+Regla: 1
+Configuración elegida: {'rol': 1, 'estrategia': 6, 'formato': 0, 'estilo': 3, 'cierre': 3, 'temperatura': 0.0}
+Precisión de búsqueda: 18.0%
+Instancias de búsqueda: 100
