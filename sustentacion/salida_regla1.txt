@@ -1,0 +1,6 @@
+Nombre: Alejandro Rojas Casas
+Variante: búsqueda local o metaheurística
+Regla: 1
+Configuración elegida: {'rol': 5, 'estrategia': 5, 'formato': 0, 'estilo': 4, 'cierre': 3, 'temperatura': 0.0}
+Precisión de búsqueda: 15.0%
+Instancias de búsqueda: 100
