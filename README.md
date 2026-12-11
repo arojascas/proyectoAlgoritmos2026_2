@@ -6,7 +6,7 @@ Optimización de configuraciones de prompt sobre un simulador de cobertura de re
 
 - `codigo/`: simulador, pruebas y script de la celda 4.
 - `codigo/referencia/`: versiones iniciales del simulador.
-- `informe/`: borrador del informe.
+- `informe/`: informe final en DOCX y sección 6 en Markdown.
 - `resultados/`: CSV de las ejecuciones.
 - `resultados/registros/`: salidas de pruebas y verificaciones.
 - `resultados/evidencias/`: capturas de la corrida real del oráculo.
@@ -179,7 +179,6 @@ Los comandos reemplazan sus propios resultados, no los CSV de prueba inicial.
 - [Sección 6 para integrar al informe](informe/seccion6.md).
 - [Registro de las pruebas locales](resultados/registros/pruebasLocales.md).
 
-La corrida de Colab, su validación completa, sus evidencias y `entrega.json`
-ya están en el repositorio. Queda pendiente la integración del Markdown al
-informe final.
-El DOCX original y las secciones de los compañeros no se modificaron.
+La corrida de Colab, su validación completa, sus evidencias, `entrega.json`
+y el informe final en DOCX ya están en el repositorio.
+El informe final reemplaza el borrador anterior del DOCX.
